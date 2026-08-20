@@ -3,6 +3,7 @@
 use App\Http\Controllers\EqoluentController;
 use App\Http\Controllers\FormValidation;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ParentController;
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,7 +34,7 @@ return view('contact',['id' => $id]);
 })->whereIn('id',['movies','songs'])->name('contact');
 
 
-
+Route::resource('parent',ParentController::class);
 
 
 
