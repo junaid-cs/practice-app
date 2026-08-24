@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\EqoluentController;
 use App\Http\Controllers\FormValidation;
 use App\Http\Controllers\PageController;
@@ -35,7 +36,7 @@ return view('contact',['id' => $id]);
 
 
 Route::resource('parent',ParentController::class);
-
+Route::resource('application',ApplicationController::class);
 
 
 
