@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EqoluentController;
 use App\Http\Controllers\FormValidation;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ParentController;
 use App\Http\Controllers\StudentController;
+use App\Http\Middleware\VaildUser;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/',[PageController::class,'showwelcome']);
@@ -38,6 +40,14 @@ return view('contact',['id' => $id]);
 Route::resource('parent',ParentController::class);
 Route::resource('application',ApplicationController::class);
 
+Route::view('register', 'auth.register')->name('register');
+Route::view('login','auth.login')->name('login');
+Route::post('registerSave',[AuthController::class,'register'])->name('registerSave');
+Route::post('loginMatch',[AuthController::class,'login'])->name('loginMatch');
+Route::get('dashboard',[AuthController::class,'dashboard'])
+    ->name('dashboard')
+    ->middleware(VaildUser::class);
+Route::get('logout',[AuthController::class,'logout'])->name('logout');
 
 
 
