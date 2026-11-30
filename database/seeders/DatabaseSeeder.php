@@ -18,11 +18,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(
+            [
+                StudentExtraSeeder::class
+            ]
+        );
 
     // $this->call([StudentSeeder::class]);
         // User::factory(10)->create();
         // Student::factory(10)->create();
-        Parentt::factory(10)->create();
+        // Parentt::factory(10)->create();
         // Student::factory()->count(10)->create();
 
         // User::factory()->create([

@@ -53,6 +53,41 @@ Route::get('logout',[AuthController::class,'logout'])->name('logout');
 
 
 
+// Practice 
+
+// Basic Route
+
+Route::get('/basic-route',function(){
+    return 'this is basic route';
+});
+
+Route::get('/json-data',fn () =>  ['id'=> 2,'name' => 'Ali']);
+
+Route::get('/return-view',function(){
+    return view('welcome');
+});
+
+Route::view('/return-view-on-view-method','welcome');
+$test = 'hi i am test';
+Route::view('/with-data','welcome',compact('test'));
+// or
+Route::view('with-data-array','welcome',['test'=>'test data']);
+// redirect
+Route::redirect('/current-url','/where-to-send',301);
+// Routes with Constraints
+
+Route::get('/with-id/{id}',function($id){
+    return 'hello $id';
+});
+
+
+Route::get('/with-optional-parameter/{name?}', function ($name = 'Guest'){
+    return 'Hello $name';
+});
+
+
+
+
 
 Route::fallback(function(){
     return '<h1>404 Not Found</h1>';

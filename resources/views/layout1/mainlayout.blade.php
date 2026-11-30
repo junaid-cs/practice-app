@@ -11,7 +11,7 @@
 <body>
     <nav>
         <ul>
-            <li class=""><a href="{{route('eqoluent.index')}}" class="text-decoration-none">Eqoluent Crud</a></li>
+            <li class=""><a class="{{request()->routeIs('eqoluent.index') ? 'active' : ''}}" href="{{route('eqoluent.index')}}" class="text-decoration-none">Eqoluent Crud</a></li>
         </ul>
     </nav>
     @yield('content')

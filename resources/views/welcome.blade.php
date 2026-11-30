@@ -31,8 +31,8 @@
         
        
     This is Home page
-        <a href="{{route("about")}}">About</a>
-        <a href="{{route('contact',['id'=>'movies'])}}">contact</a>
+        <a class="{{request()->routeIs('about') ? 'active' : ''}}" href="{{route("about")}}">About</a>
+        <a class="{{request()->routeIs('contact') ? 'active' : ''}}" href="{{route('contact',['id'=>'movies'])}}">contact</a>
         @php
         $a = ['apple','ball','cat'];   
         @endphp
